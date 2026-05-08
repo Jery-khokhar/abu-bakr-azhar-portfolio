@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abu Bakr Azhar – Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --obsidian: #0A0A0F;
+    --obsidian-2: #111118;
+    --obsidian-3: #1A1A24;
+    --obsidian-4: #22222F;
+    --obsidian-5: #2C2C3A;
+    --platinum: #E8E8F0;
+    --platinum-muted: #9090A8;
+    --accent-blue: #4A9EFF;
+    --accent-purple: #8B5CF6;
+    --accent-teal: #14B8A6;
+    --glow: rgba(201,168,76,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--obsidian);
+    color: var(--platinum);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 18px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--platinum-muted); font-size: 13px; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.5px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* SECTIONS */
+  section { padding: 80px 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    position: relative; overflow: hidden; padding-top: 60px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 800px 600px at 70% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 500px 400px at 20% 70%, rgba(74,158,255,0.05) 0%, transparent 70%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5vw, 58px); font-weight: 700; line-height: 1.05;
+    letter-spacing: -1px; margin-bottom: 0.5rem;
+  }
+  .hero-name .highlight {
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-title {
+    font-size: 16px; font-weight: 400; color: var(--platinum-muted);
+    margin-bottom: 1.5rem; line-height: 1.8;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+  .tag {
+    padding: 5px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.3px;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.08);
+    color: var(--gold-light);
+  }
+  .tag.blue { border-color: rgba(74,158,255,0.3); background: rgba(74,158,255,0.08); color: #7EC8FF; }
+  .tag.purple { border-color: rgba(139,92,246,0.3); background: rgba(139,92,246,0.08); color: #C4B5FD; }
+  .tag.teal { border-color: rgba(20,184,166,0.3); background: rgba(20,184,166,0.08); color: #5EEAD4; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: var(--obsidian); border: none; cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s; display: inline-block;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+  .btn-outline {
+    padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    background: transparent; color: var(--platinum);
+    border: 1px solid rgba(232,232,240,0.25); cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  /* AVATAR */
+  .hero-visual {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .avatar-frame {
+    width: 280px; height: 280px; border-radius: 50%; position: relative;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--accent-purple));
+    padding: 3px;
+  }
+  .avatar-inner {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: linear-gradient(135deg, var(--obsidian-3), var(--obsidian-4));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 72px; font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    overflow: hidden;
+  }
+  .avatar-ring {
+    position: absolute; inset: -12px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.2);
+    animation: ring-pulse 3s ease-in-out infinite;
+  }
+  .avatar-ring-2 {
+    position: absolute; inset: -24px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+    animation: ring-pulse 3s ease-in-out infinite 0.5s;
+  }
+  @keyframes ring-pulse { 0%,100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.02); } }
+
+  .stat-chips { display: flex; gap: 12px; margin-top: 2rem; flex-wrap: wrap; justify-content: center; }
+  .stat-chip {
+    background: var(--obsidian-3); border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px; padding: 12px 18px; text-align: center;
+  }
+  .stat-chip .number {
+    font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-chip .label { font-size: 11px; color: var(--platinum-muted); letter-spacing: 0.5px; margin-top: 2px; }
+
+  /* SECTION HEADER */
+  .section-header { margin-bottom: 3rem; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 42px); font-weight: 700; letter-spacing: -0.5px;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--obsidian-2); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-category {
+    background: var(--obsidian-3); border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 16px; padding: 1.5rem; transition: border-color 0.3s, transform 0.2s;
+  }
+  .skill-category:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-3px); }
+  .skill-cat-title {
+    font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .skill-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-gold { background: var(--gold); }
+  .dot-blue { background: var(--accent-blue); }
+  .dot-purple { background: var(--accent-purple); }
+  .dot-teal { background: var(--accent-teal); }
+  .dot-pink { background: #F472B6; }
+  .dot-green { background: #4ADE80; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500;
+    background: rgba(255,255,255,0.05); color: var(--platinum);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+  }
+  .timeline-item { position: relative; padding-bottom: 2.5rem; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -2rem; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold); border: 2px solid var(--obsidian); top: 6px;
+    transform: translateX(-4px);
+    box-shadow: 0 0 10px rgba(201,168,76,0.5);
+  }
+  .timeline-period {
+    font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.3rem;
+  }
+  .timeline-role {
+    font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-org { font-size: 14px; color: var(--platinum-muted); margin-bottom: 0.8rem; }
+  .timeline-desc { font-size: 14px; color: var(--platinum-muted); line-height: 1.7; }
+
+  /* PROJECTS */
+  #projects { background: var(--obsidian-2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .project-card {
+    background: var(--obsidian-3); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 1.4rem; position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-3px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-icon {
+    width: 40px; height: 40px; border-radius: 10px; margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .project-title { font-size: 14px; font-weight: 600; margin-bottom: 0.4rem; }
+  .project-desc { font-size: 12px; color: var(--platinum-muted); line-height: 1.6; }
+  .project-type {
+    margin-top: 0.8rem; font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--platinum-muted);
+  }
+
+  /* DESIGN TOOLS */
+  .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .tool-item {
+    background: var(--obsidian-3); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 1.2rem; text-align: center;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .tool-item:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-3px); }
+  .tool-icon { font-size: 28px; margin-bottom: 0.6rem; }
+  .tool-name { font-size: 13px; font-weight: 600; margin-bottom: 0.2rem; }
+  .tool-level { font-size: 11px; color: var(--gold); font-weight: 500; }
+
+  /* AI SECTION */
+  .ai-banner {
+    background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(74,158,255,0.1));
+    border: 1px solid rgba(139,92,246,0.25); border-radius: 20px; padding: 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+  }
+  .ai-title {
+    font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .ai-title .ai-highlight {
+    background: linear-gradient(135deg, #C4B5FD, #818CF8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .ai-desc { font-size: 14px; color: var(--platinum-muted); line-height: 1.7; }
+  .ai-tools-list { display: flex; flex-direction: column; gap: 10px; }
+  .ai-tool-row {
+    background: rgba(255,255,255,0.04); border-radius: 10px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .ai-tool-name { font-size: 14px; font-weight: 500; flex: 1; }
+  .ai-tool-badge {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px;
+    background: rgba(139,92,246,0.2); color: #C4B5FD;
+  }
+  .ai-tool-badge.expert { background: rgba(201,168,76,0.2); color: var(--gold-light); }
+
+  /* CONTACT */
+  #contact { background: var(--obsidian-2); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-card {
+    background: var(--obsidian-3); border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px; padding: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: border-color 0.3s;
+  }
+  .contact-card:hover { border-color: rgba(201,168,76,0.35); }
+  .contact-icon-wrap {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .contact-label { font-size: 11px; color: var(--platinum-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+  .contact-value { font-size: 14px; font-weight: 500; margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem; text-align: center;
+    font-size: 13px; color: var(--platinum-muted);
+  }
+  footer span {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 600;
+  }
+
+  /* AVAILABILITY BADGE */
+  .availability {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 100px;
+    background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.25);
+    font-size: 12px; font-weight: 500; color: #4ADE80; margin-bottom: 1.5rem;
+  }
+  .avail-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #4ADE80;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  @media (max-width: 768px) {
+    .hero-grid, .skills-grid, .projects-grid, .tools-grid, .ai-banner, .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ABU BAKR AZHAR</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#ai">AI Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="availability"><div class="avail-dot"></div> Available for Opportunities</div>
+      <div class="hero-eyebrow">Full-Stack Developer & Creative Designer</div>
+      <h1 class="hero-name">H.M. <span class="highlight">Abu Bakr</span><br>Azhar</h1>
+      <p class="hero-title">
+        Computer Science Graduate · 6+ Years Freelancer<br>
+        Developer · Designer · AI Power User · Social Media Manager
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Android Dev</span>
+        <span class="tag">Web Dev</span>
+        <span class="tag blue">Graphic Design</span>
+        <span class="tag purple">AI Tools</span>
+        <span class="tag teal">Freelancer</span>
+        <span class="tag">Social Media</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Get In Touch</a>
+        <a href="#projects" class="btn-outline">View Projects</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-frame">
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring-2"></div>
+        <div class="avatar-inner">ABA</div>
+      </div>
+      <div class="stat-chips">
+        <div class="stat-chip"><div class="number">6+</div><div class="label">Years Freelancing</div></div>
+        <div class="stat-chip"><div class="number">3.23</div><div class="label">CGPA</div></div>
+        <div class="stat-chip"><div class="number">9+</div><div class="label">Projects</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">What I Bring</div>
+      <h2 class="section-title">Skill Highlights</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-title"><span class="skill-dot dot-gold"></span>Mobile & Desktop</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Android Development</span>
+          <span class="skill-pill">Desktop Apps</span>
+          <span class="skill-pill">Firebase</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">C#</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title"><span class="skill-dot dot-blue"></span>Web & Backend</div>
+        <div class="skill-pills">
+          <span class="skill-pill">HTML / CSS</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">PHP</span>
+          <span class="skill-pill">MySQL / SQL</span>
+          <span class="skill-pill">WordPress</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title"><span class="skill-dot dot-purple"></span>Programming</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">C++</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">Unity</span>
+          <span class="skill-pill">Git & GitHub</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title"><span class="skill-dot dot-teal"></span>Graphic Design</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Adobe Illustrator</span>
+          <span class="skill-pill">Adobe Photoshop</span>
+          <span class="skill-pill">Canva Pro</span>
+          <span class="skill-pill">Figma</span>
+          <span class="skill-pill">Video Editing</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title"><span class="skill-dot dot-pink"></span>Social Media & Marketing</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Content Creation</span>
+          <span class="skill-pill">Brand Strategy</span>
+          <span class="skill-pill">E-commerce</span>
+          <span class="skill-pill">Business Intelligence</span>
+          <span class="skill-pill">Copywriting</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title"><span class="skill-dot dot-green"></span>AI & Productivity</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Claude AI</span>
+          <span class="skill-pill">ChatGPT</span>
+          <span class="skill-pill">Midjourney</span>
+          <span class="skill-pill">AI Workflows</span>
+          <span class="skill-pill">MS Office</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">My Journey</div>
+      <h2 class="section-title">Experience</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2019 – Present · 6 Years</div>
+        <div class="timeline-role">Freelance Developer, Designer & Social Media Manager</div>
+        <div class="timeline-org">Independent · Remote</div>
+        <div class="timeline-desc">Delivering end-to-end digital solutions to global clients — from custom web and mobile applications to visual branding, social media campaigns, and content strategy. Consistently building long-term client relationships by combining technical depth with creative vision.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">1 Year</div>
+        <div class="timeline-role">Intern — Backend & Database Developer</div>
+        <div class="timeline-org">Infinit Connections · Lahore</div>
+        <div class="timeline-desc">Worked on backend architecture and database design in a professional agency environment. Gained hands-on experience with PHP, MySQL, and server-side development across real client projects.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2018 – 2022</div>
+        <div class="timeline-role">BS Computer Science</div>
+        <div class="timeline-org">Superior University (Gold Campus) · Lahore · CGPA 3.23</div>
+        <div class="timeline-desc">Completed a comprehensive computer science degree covering algorithms, data structures, software engineering, database systems, and mobile application development. Built 9+ academic projects spanning Android, web, desktop, and simulation domains.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Portfolio</div>
+      <h2 class="section-title">Academic & Freelance Projects</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon" style="background:rgba(74,158,255,0.12);">💬</div>
+        <div class="project-title">Chatting App</div>
+        <div class="project-desc">Real-time messaging Android application with Firebase integration and secure user authentication.</div>
+        <div class="project-type">Android · Firebase</div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon" style="background:rgba(201,168,76,0.12);">🍔</div>
+        <div class="project-title">Food Ordering System</div>
+        <div class="project-desc">Live-deployed desktop POS app running at a local restaurant. Also built a full web version for online ordering.</div>
+        <div class="project-type">Desktop App · Web</div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon" style="background:rgba(139,92,246,0.12);">🔐</div>
+        <div class="project-title">Scorpion Encrypt App</div>
+        <div class="project-desc">Android app to securely encrypt and store photos using custom encryption logic and local storage.</div>
+        <div class="project-type">Android · Security</div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon" style="background:rgba(20,184,166,0.12);">🚂</div>
+        <div class="project-title">Railway Booking System</div>
+        <div class="project-desc">Full-featured Android app for browsing train schedules, booking seats, and managing reservations.</div>
+        <div class="project-type">Android · Java</div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon" style="background:rgba(244,114,182,0.12);">🏦</div>
+        <div class="project-title">Bank Management System</div>
+        <div class="project-desc">Comprehensive banking simulation with accounts, transactions, and reporting. Includes full ATM system module.</div>
+        <div class="project-type">Desktop · C++</div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon" style="background:rgba(74,222,128,0.12);">🗺️</div>
+        <div class="project-title">A* Algorithm Visualizer</div>
+        <div class="project-desc">Interactive desktop tool that visually demonstrates the A* pathfinding algorithm with live grid-based simulation.</div>
+        <div class="project-type">Desktop · Algorithms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRAPHIC DESIGN -->
+<section id="design">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Creative Skills</div>
+      <h2 class="section-title">Graphic Design & Visual Tools</h2>
+    </div>
+    <p style="font-size:15px;color:var(--platinum-muted);margin-bottom:2rem;max-width:600px;line-height:1.8;">
+      With 6+ years of freelance experience, I bring a refined visual sensibility to every project — from brand identities and social media kits to UI mockups and marketing collateral.
+    </p>
+    <div class="tools-grid">
+      <div class="tool-item">
+        <div class="tool-icon">🎨</div>
+        <div class="tool-name">Adobe Illustrator</div>
+        <div class="tool-level">Advanced</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">📸</div>
+        <div class="tool-name">Adobe Photoshop</div>
+        <div class="tool-level">Advanced</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">🌟</div>
+        <div class="tool-name">Canva Pro</div>
+        <div class="tool-level">Expert</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">🖌️</div>
+        <div class="tool-name">Figma</div>
+        <div class="tool-level">Proficient</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">🎬</div>
+        <div class="tool-name">Video Editing</div>
+        <div class="tool-level">Proficient</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">🖼️</div>
+        <div class="tool-name">Adobe XD</div>
+        <div class="tool-level">Intermediate</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">📊</div>
+        <div class="tool-name">Infographics</div>
+        <div class="tool-level">Advanced</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">🏷️</div>
+        <div class="tool-name">Brand Identity</div>
+        <div class="tool-level">Expert</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI TOOLS -->
+<section id="ai">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">AI-Powered Work</div>
+      <h2 class="section-title">AI Tools Expertise</h2>
+    </div>
+    <div class="ai-banner">
+      <div>
+        <h3 class="ai-title">Fluent in<br><span class="ai-highlight">Artificial Intelligence</span></h3>
+        <p class="ai-desc">I integrate AI tools into every layer of my workflow — from generating design concepts and writing code with Claude AI to building automated pipelines, creating AI-enhanced visuals, and producing content at scale. This gives clients a modern, high-efficiency edge.</p>
+      </div>
+      <div class="ai-tools-list">
+        <div class="ai-tool-row">
+          <div style="font-size:20px;">🤖</div>
+          <div class="ai-tool-name">Claude AI (Anthropic)</div>
+          <div class="ai-tool-badge expert">Expert</div>
+        </div>
+        <div class="ai-tool-row">
+          <div style="font-size:20px;">💬</div>
+          <div class="ai-tool-name">ChatGPT (OpenAI)</div>
+          <div class="ai-tool-badge expert">Advanced</div>
+        </div>
+        <div class="ai-tool-row">
+          <div style="font-size:20px;">🎨</div>
+          <div class="ai-tool-name">Midjourney / DALL·E</div>
+          <div class="ai-tool-badge">Proficient</div>
+        </div>
+        <div class="ai-tool-row">
+          <div style="font-size:20px;">⚡</div>
+          <div class="ai-tool-name">AI Workflow Automation</div>
+          <div class="ai-tool-badge">Proficient</div>
+        </div>
+        <div class="ai-tool-row">
+          <div style="font-size:20px;">🔍</div>
+          <div class="ai-tool-name">Prompt Engineering</div>
+          <div class="ai-tool-badge expert">Expert</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Let's Connect</div>
+      <h2 class="section-title">Get In Touch</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p style="font-size:15px;color:var(--platinum-muted);line-height:1.8;margin-bottom:1.5rem;">
+          I'm always open to new projects, freelance collaborations, or full-time opportunities. Whether you need a developer, a designer, a content strategist, or someone who does all three — let's talk.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="contact-card">
+            <div class="contact-icon-wrap">📧</div>
+            <div><div class="contact-label">Email</div><div class="contact-value">abubakrazhar786@gmail.com</div></div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon-wrap">📱</div>
+            <div><div class="contact-label">Phone</div><div class="contact-value">+92 307 884 4077</div></div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon-wrap">📍</div>
+            <div><div class="contact-label">Location</div><div class="contact-value">Lahore, Pakistan</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--obsidian-3);border:1px solid rgba(201,168,76,0.15);border-radius:16px;padding:2rem;">
+        <div style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;">What I Offer</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--gold);">▸</span> Full-Stack Web & Mobile Development</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--gold);">▸</span> Graphic Design & Brand Identity</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--gold);">▸</span> Social Media Management</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--gold);">▸</span> AI-Powered Content & Automation</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--gold);">▸</span> E-commerce Strategy & Setup</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--gold);">▸</span> WordPress & CMS Development</div>
+        </div>
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="availability" style="margin-bottom:0;"><div class="avail-dot"></div> Open to Freelance & Full-Time Roles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with precision by <span>H.M. Abu Bakr Azhar</span> · Lahore, Pakistan · 2025</p>
+</footer>
+
+</body>
+</html>
